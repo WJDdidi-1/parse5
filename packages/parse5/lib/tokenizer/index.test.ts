@@ -42,6 +42,7 @@ function tokenize(chunks: string[], foreign = false, opts = tokenizerOpts): stri
         onDoctype: noop,
         onEof: noop,
     });
+    tokenizer.inForeignNamespace = foreign;
     tokenizer.inForeignNode = foreign;
     for (const [i, chunk] of chunks.entries()) {
         tokenizer.write(chunk, i === chunks.length - 1);
@@ -250,6 +251,7 @@ describe('Tokenizer methods', () => {
             onEndTag: noop,
             onEof: noop,
         });
+        tokenizer.inForeignNamespace = true;
         tokenizer.inForeignNode = true;
         tokenizer.preprocessor.bufferWaterline = 8;
         tokenizer.write('<![CDATA[ ]]]', false);
@@ -284,6 +286,7 @@ describe('Tokenizer methods', () => {
             onEndTag: noop,
             onEof: noop,
         });
+        tokenizer.inForeignNamespace = true;
         tokenizer.inForeignNode = true;
         tokenizer.preprocessor.bufferWaterline = 8;
         tokenizer.write(prefix, false);

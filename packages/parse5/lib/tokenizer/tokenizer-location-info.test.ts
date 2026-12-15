@@ -177,6 +177,7 @@ it('Location Info (Tokenizer)', () => {
         tokenizer.preprocessor.bufferWaterline = 8;
         tokenizer.state = testCase.initialMode;
         tokenizer.lastStartTagName = testCase.lastStartTagName;
+        tokenizer.inForeignNamespace = Boolean(testCase.inForeignNode);
         tokenizer.inForeignNode = Boolean(testCase.inForeignNode);
 
         for (let i = 0; i < htmlChunks.length; i++) {

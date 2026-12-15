@@ -195,8 +195,15 @@ export class Tokenizer {
     protected inLoop = false;
 
     /**
+     * Indicates that the current adjusted node exists and is not an element in the HTML namespace. Unlike
+     * {@link inForeignNode}, this includes integration points, so that a CDATA section in them is tokenized as text.
+     *
+     * @see {@link https://html.spec.whatwg.org/multipage/parsing.html#markup-declaration-open-state}
+     */
+    public inForeignNamespace = false;
+    /**
      * Indicates that the current adjusted node exists, is not an element in the HTML namespace,
-     * and that it is not an integration point for either MathML or HTML.
+     * and that it is not an integration point for either MathML or HTML. The tokenizer does not read it itself.
      *
      * @see {@link https://html.spec.whatwg.org/multipage/parsing.html#tree-construction}
      */
@@ -2233,7 +2240,7 @@ export class Tokenizer {
             this.currentLocation = this.getCurrentLocation($$.DOCTYPE.length + 1);
             this.state = State.DOCTYPE;
         } else if (this._consumeSequenceIfMatch($$.CDATA_START, true)) {
-            if (this.inForeignNode) {
+            if (this.inForeignNamespace) {
                 this.state = State.CDATA_SECTION;
             } else {
                 this._err(ERR.cdataInHtmlContent);

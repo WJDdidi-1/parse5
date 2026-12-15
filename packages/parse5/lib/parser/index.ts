@@ -342,6 +342,8 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
         const isHTML = current === this.document || (current && this.treeAdapter.getNamespaceURI(current) === NS.HTML);
 
         this.currentNotInHTML = !isHTML;
+        // A CDATA section is text in an integration point as well: only the namespace of the adjusted current node counts.
+        this.tokenizer.inForeignNamespace = !isHTML && current !== undefined;
         this.tokenizer.inForeignNode =
             !isHTML && current !== undefined && tid !== undefined && !this._isIntegrationPoint(tid, current);
     }

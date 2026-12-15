@@ -97,6 +97,7 @@ export class ParserFeedbackSimulator implements TokenHandler {
         this.frameTags.push(tagName);
         this.directFrames++;
         this.inForeignContent = namespace !== html.NS.HTML;
+        this.tokenizer.inForeignNamespace = this.inForeignContent;
         this.tokenizer.inForeignNode = this.inForeignContent;
     }
 
@@ -105,6 +106,7 @@ export class ParserFeedbackSimulator implements TokenHandler {
         this.frameTags.pop();
         if (this.directFrames > 0) this.directFrames--;
         this.inForeignContent = this.namespaceStack[this.namespaceStack.length - 1] !== html.NS.HTML;
+        this.tokenizer.inForeignNamespace = this.inForeignContent;
         this.tokenizer.inForeignNode = this.inForeignContent;
     }
 
